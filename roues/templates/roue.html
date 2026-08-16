@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diamond Spin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='roue.css') }}">
+</head>
+
+<body>
+
+    <main>
+
+        <section class="header">
+
+            <div class="diamond">
+                💎
+            </div>
+
+            <h1>DIAMOND SPIN</h1>
+
+            <p>
+                Tourne la roue et découvre ta récompense !
+            </p>
+
+        </section>
+
+
+        <section class="game">
+
+            <div class="wheel-container">
+
+                <div class="pointer"></div>
+
+                <canvas
+                    id="wheel"
+                    width="420"
+                    height="420">
+                </canvas>
+
+                <button id="spinButton">
+                    TOURNER
+                </button>
+
+            </div>
+
+
+            <div class="result" id="result">
+
+                <span>🎁</span>
+
+                <p>
+                    Fais tourner la roue !
+                </p>
+
+            </div>
+
+
+            <!-- Connexion de démonstration -->
+
+            <div class="login-box" id="loginBox">
+
+                <h2>Obtenir la récompense</h2>
+
+                <p>
+                    Ceci est une démonstration locale.
+                </p>
+
+<button><a href="{{url_for('connexion')}}">Continuer</a>
+</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='roue.js') }}"></script>
+
+</body>
+
+</html>
+

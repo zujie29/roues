@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion - Diamond Spin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='connexion.css') }}">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-card">
+
+            <div class="logo">
+                💎
+            </div>
+
+            <h1>Diamond Spin</h1>
+
+            <p class="subtitle">
+                Connectez-vous pour continuer
+            </p>
+
+
+ <form action="{{ url_for('connexion') }}" method="POST">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Adresse e-mail"
+        required
+    >
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Mot de passe"
+        required
+    >
+
+    <button type="submit">
+        Se connecter
+    </button>
+
+</form>
+
+
+            <p id="message"></p>
+
+            <div class="separator"></div>
+
+            <a href="{{ url_for('roue') }}">
+                Retourner à la roue
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='connexion.js') }}"></script>
+
+</body>
+
+</html>
