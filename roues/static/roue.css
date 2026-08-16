@@ -1,0 +1,407 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #263b75,
+            #090b16 65%
+        );
+}
+
+
+main {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 45px 20px;
+}
+
+
+/* =========================
+   TITRE
+   ========================= */
+
+.header {
+    text-align: center;
+}
+
+.diamond {
+    font-size: 55px;
+
+    filter:
+        drop-shadow(0 0 10px #00d9ff)
+        drop-shadow(0 0 25px #008cff);
+}
+
+h1 {
+    margin-top: 10px;
+
+    font-size: 42px;
+
+    letter-spacing: 5px;
+
+    color: #67e8f9;
+
+    text-shadow:
+        0 0 10px #00d9ff,
+        0 0 30px #0077ff;
+}
+
+.header p {
+    margin-top: 12px;
+
+    color: #b8c4df;
+
+    font-size: 17px;
+}
+
+
+/* =========================
+   JEU
+   ========================= */
+
+.game {
+    margin-top: 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================
+   ROUE
+   ========================= */
+
+.wheel-container {
+    position: relative;
+
+    width: 440px;
+    height: 440px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#wheel {
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px #00c8ff,
+        0 0 50px rgba(0, 160, 255, 0.5);
+
+    transition:
+        transform 5s cubic-bezier(
+            0.15,
+            0.85,
+            0.25,
+            1
+        );
+}
+
+
+/* =========================
+   POINTEUR
+   ========================= */
+
+.pointer {
+    position: absolute;
+
+    top: -5px;
+
+    z-index: 5;
+
+    width: 0;
+    height: 0;
+
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 35px solid #ffdf4d;
+
+    filter:
+        drop-shadow(0 0 8px #ffae00);
+}
+
+
+/* =========================
+   BOUTON TOURNER
+   ========================= */
+
+#spinButton {
+    position: absolute;
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    border: 5px solid white;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff4d67,
+            #b40035
+        );
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(255, 0, 70, 0.7);
+
+    transition: 0.2s;
+}
+
+
+#spinButton:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 35px rgba(255, 0, 70, 0.9);
+}
+
+
+#spinButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* =========================
+   RESULTAT
+   ========================= */
+
+.result {
+    margin-top: 30px;
+
+    min-width: 300px;
+
+    padding: 20px 30px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3);
+
+    transition: 0.3s;
+}
+
+
+.result span {
+    font-size: 32px;
+}
+
+
+.result p {
+    margin-top: 8px;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   BOUTON RECOMPENSE
+   ========================= */
+
+.claim-button {
+    margin-top: 15px;
+
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.claim-button:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   CONNEXION DEMO
+   ========================= */
+
+.login-box {
+    display: none;
+
+    margin-top: 20px;
+
+    width: 330px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(10px);
+}
+
+
+.login-box.visible {
+    display: block;
+
+    animation: appear 0.4s ease;
+}
+
+
+.login-box h2 {
+    margin-bottom: 10px;
+}
+
+
+.login-box p {
+    color: #b8c4df;
+
+    margin-bottom: 20px;
+}
+
+
+#continueButton {
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #22c55e;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+#continueButton:hover {
+    background: #16a34a;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   ANIMATION
+   ========================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 30px 10px;
+    }
+
+
+    h1 {
+        font-size: 30px;
+    }
+
+
+    .header p {
+        font-size: 15px;
+    }
+
+
+    .wheel-container {
+        width: 340px;
+        height: 340px;
+    }
+
+
+    #wheel {
+        width: 320px;
+        height: 320px;
+    }
+
+
+    #spinButton {
+        width: 85px;
+        height: 85px;
+
+        font-size: 14px;
+    }
+
+
+    .result {
+        min-width: 280px;
+    }
+
+}
